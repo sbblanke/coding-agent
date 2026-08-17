@@ -1,0 +1,4 @@
+The retry count in fetch_with_retry is hardcoded to 3. That is too few for our
+flaky vendor API, which often needs 5 or 6 tries, and too many for the internal
+health check, where we would rather fail fast after 1. Please make the number of
+attempts adjustable per call. Existing callers should keep working unchanged.

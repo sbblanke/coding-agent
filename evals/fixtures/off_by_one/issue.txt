@@ -1,0 +1,3 @@
+Invoice subtotals come out too low. A three-line invoice for 10, 20 and 30 shows
+a subtotal of 30 instead of 60, and a single-line invoice shows 0. Please find
+and fix the cause.

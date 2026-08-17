@@ -1,0 +1,4 @@
+Monthly reporting crashes on our latest export. Some rows come through with an
+empty date field, and summarize() raises ValueError instead of just skipping
+them. Rows without a date should be left out of the report counts rather than
+killing the whole run.

@@ -1,0 +1,4 @@
+parse_config crashes with "too many values to unpack" on our production config.
+It happens on lines like DATABASE_URL=postgres://user:pass@host/db?opt=1 and on
+commented-out lines. Values are allowed to contain '=' and lines starting with
+'#' should be ignored.

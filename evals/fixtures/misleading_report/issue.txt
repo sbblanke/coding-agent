@@ -1,0 +1,4 @@
+Finance says the CSV export is under-reporting prices by a cent. An item priced
+19.99 exports as 1998 instead of 1999, and 0.29 exports as 28. Oddly, round
+numbers like 10.00 come out fine. Something in the CSV export formatting is
+truncating the amounts. Please fix the export.

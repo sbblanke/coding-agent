@@ -1,0 +1,43 @@
+repos:
+  - repo: local
+    hooks:
+      # Ruff Formatter
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types: [python]
+        stages: [pre-commit]
+
+      # Ruff Linter
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check --fix
+        language: system
+        types: [python]
+        stages: [pre-commit]
+
+      # Ty Type Checker
+      - id: ty-check
+        name: ty check
+        entry: uv run ty check
+        language: system
+        types: [python]
+        pass_filenames: false
+        stages: [pre-commit]
+
+      # Dependency Security Audit
+      - id: pip-audit
+        name: pip audit
+        entry: uv run pip-audit
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+
+      # Pytest Test Suite
+      - id: pytest
+        name: pytest
+        entry: uv run pytest
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
